@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="rekap.css" />
+        <title>Rekap Presensi</title>
+    </head>
+    <body>
+        <div class="container">
+        <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="logo">
+                    <img src="images/logo.svg" alt="YOMART Logo" />
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html"><img src="images/dash.svg" class="icon" /><span>Dashboard</span></a></li>
+                        <li><a href="karyawan.html"><img src="images/datak.svg" class="icon" /><span>Data Karyawan</span></a></li>
+                        <li><a href="sidikjari.html"><img src="images/datas.svg" class="icon" /><span>Data Sidik Jari</span></a></li>
+                        <li><a href="riwayat.html"><img src="images/riwayat.svg" class="icon" /><span>Riwayat Presensi</span></a></li>
+                        <li><a href="rekap.html"><img src="images/rekap.svg" class="icon" /><span>Rekap Presensi</span></a></li>
+                    </ul>
+                </nav>
+                <button class="logout">
+                    <img src="images/Log out.svg" class="icon" />
+                    <span>Logout</span>
+                </button>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="main-content">
+      <!-- Checkbox baris atas -->
+                <div class="checkbox-date" style="justify-content: flex-end; margin-bottom: 10px;">
+                    <input type="checkbox" id="useDate">
+                    <label for="useDate">Cari berdasarkan rentang tanggal</label>
+                </div>
+
+      <!-- Input nama dan tanggal -->
+                <div class="search-section">
+        <!-- Input nama -->
+                    <div class="search-input">
+                        <input type="text" class="input-text" id="nama" placeholder="Masukkan nama" />
+                    </div>
+
+        <!-- Filter tanggal -->
+                    <div class="date-filter">
+                        <label for="startDate">Tanggal Awal:</label>
+                        <input type="date" class="input-date" id="startDate" />
+
+                        <label for="endDate">Tanggal Akhir:</label>
+                        <input type="date" class="input-date" id="endDate" disabled />
+                    </div>
+                </div>
+
+      <!-- Tombol cari -->
+                <div style="display: flex; margin-bottom: 20px;">
+                    <button class="btn-search" onclick="cari()">
+                        <img src="images/Search.svg" class="icon" />
+                        <span>CARI</span>
+                    </button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>NAMA</th>
+                            <th>ID KARYAWAN</th>
+                            <th>TANGGAL</th>
+                            <th>WAKTU MASUK</th>
+                            <th>WAKTU KELUAR</th>
+                        </tr>
+                    </thead>
+                    <tbody id="data-rekap"></tbody>
+                </table>
+
+      <!-- Tombol download -->
+                <div class="button-container">
+                    <a href="#" class="download-btn" onclick="downloadRekap(event)">
+                        <img src="images/Download.svg" alt="Download" class="icon"> Download Data
+                    </a>
+                </div>
+            </main>
+        </div>
+
+        <div class="logout-popup" id="logoutPopup">
+            <div class="popup-box">
+                <p>ANDA YAKIN INGIN LOGOUT?</p>
+                <div class="popup-buttons">
+                    <button id="cancelLogout" class="cancel">TIDAK</button>
+                    <button id="confirmLogout" class="confirm">YA</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="js/rekap.js"></script>
+        <script src="js/logout.js"></script>
+    </body>
+</html>

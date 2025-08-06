@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF=8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="editdata.css" />
+        <title>Edit Data</title>
+    </head>
+    <body>
+        <div class="container">
+            <!--Sidebar-->
+            <aside class="sidebar">
+                <div class="logo">
+                    <img src="images/logo.svg" alt="YOMART Logo" />
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html"><img src="images/dash.svg" class="icon"/><span>Dashboard</span></a></li>
+                        <li><a href="karyawan.html"><img src="images/datak.svg" class="icon"/><span>Data Karyawan</span></a></li>
+                        <li><a href="sidikjari.html"><img src="images/datas.svg" class="icon"/><span>Data Sidik Jari</span></a></li>
+                        <li><a href="riwayat.html"><img src="images/riwayat.svg" class="icon"/><span>Riwayat Presensi</span></a></li>
+                        <li><a href="rekap.html"><img src="images/rekap.svg" class="icon"/><span>Rekap Presensi</span></a></li>
+                    </ul>
+                </nav>
+                <button class="logout">
+                    <img src="images/Log out.svg" class="icon"/>
+                    <span>Logout</span>
+                </button>
+            </aside>
+
+            <!--Main Content-->
+            <main>
+                <a href="karyawan.html" class="back-button"><img src="images/kembali.svg" alt="Back" class="icon"><span>Kembali</span></a>
+                <h2><img src="images/editdata.svg" class="icon">Edit Data Karyawan</h2>
+
+                <form class="edit-form" id="editForm">
+                    <label for="nama">NAMA KARYAWAN</label>
+                    <input type="text" id="nama" />
+
+                    <label for="id_karyawan">ID KARYAWAN</label>
+                    <input type="text" id="id_karyawan" readonly/>
+
+                    <label for="jabatan">JABATAN</label>
+                    <input type="text" id="jabatan" />
+
+                    <label>STATUS</label>
+                    <div class="status-options">
+                        <label><input type="radio" name="status" value="aktif" checked /><span>AKTIF</span></label>
+                        <label><input type="radio" name="status" value="nonaktif" /><span>NONAKTIF</span></label>
+                    </div>
+
+                    <div class="form-buttons">
+                        <button type="button" class="btn-cancel" onclick="window.location.href='karyawan.html'">BATAL</button>
+                        <button type="submit" class="btn-save">SIMPAN</button>
+                    </div>
+                </form>
+            </main>
+        <div id="notifSuccess" class="notif success" style="display: none;">
+            <img src="images/Check.svg" alt="Success Icon" class="icon" />
+            <span>Data berhasil disimpan</span>
+        </div>
+
+        <script src="js/simpandata.js"></script>
+
+    </body>
+</html>

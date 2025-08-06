@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="id">
+    <head>
+        <meta charset="UTF=8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="stylesheet" href="riwayat.css" />
+        <title>Riwayat Presensi</title>
+    </head>
+    <body>
+        <div class="container">
+            <!--Sidebar-->
+            <aside class="sidebar">
+                <div class="logo">
+                    <img src="images/logo.svg" alt="YOMART Logo" />
+                </div>
+                <nav>
+                    <ul>
+                        <li><a href="dashboard.html"><img src="images/dash.svg" class="icon"/><span>Dashboard</span></a></li>
+                        <li><a href="karyawan.html"><img src="images/datak.svg" class="icon"/><span>Data Karyawan</span></a></li>
+                        <li><a href="sidikjari.html"><img src="images/datas.svg" class="icon"/><span>Data Sidik Jari</span></a></li>
+                        <li><a href="riwayat.html"><img src="images/riwayat.svg" class="icon"/><span>Riwayat Presensi</span></a></li>
+                        <li><a href="rekap.html"><img src="images/rekap.svg" class="icon"/><span>Rekap Presensi</span></a></li>
+                    </ul>
+                </nav>
+                <button class="logout">
+                    <img src="images/Log out.svg" class="icon"/>
+                    <span>Logout</span>
+                </button>
+            </aside>
+
+            <!--Main Content-->
+            <main class="main-content">
+                <div class="search-bar">
+                    <input type="text" id="inputRiwayat" placeholder="Cari..." />
+                    <button class="icon-button" onclick="cariRiwayat()">
+                        <img src="images/Search.svg" class="icon" />
+                    </button>
+                </div>
+
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>NO</th>
+                            <th>NAMA</th>
+                            <th>ID</th>
+                            <th>ID FINGER</th>
+                            <th>TANGGAL</th>
+                            <th>WAKTU</th>
+                        </tr>
+                    </thead>
+                    <tbody id="riwayat-tbody"></tbody>
+                </table>
+
+                <div class="button-container">
+                    <a href="/sistem_presensi/Backend/download/download_riwayat.php" class="download-btn">
+                        <img src="images/Download.svg" class="icon" />
+                        Download Data
+                    </a>
+                </div>
+            </main>
+        </div>
+
+        <div class="logout-popup" id="logoutPopup">
+            <div class="popup-box">
+                <p>ANDA YAKIN INGIN LOGOUT?</p>
+                <div class="popup-buttons">
+                    <button id="cancelLogout" class="cancel">TIDAK</button>
+                    <button id="confirmLogout" class="confirm">YA</button>
+                </div>
+            </div>
+        </div>
+
+        <script src="js/riwayat.js"></script>
+        <script src="js/logout.js"></script>
+
+    </body>
+</html>
